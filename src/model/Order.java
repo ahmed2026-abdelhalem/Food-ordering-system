@@ -11,8 +11,9 @@ public class Order {
     private PaymentMethod paymentMethod;
     private NotificationService notificationService;
 
-    public Order() {
-        this.items = new ArrayList<>();
+    private Order(OrderBuilder builder) {
+        this.items = builder.items;
+        this.paymentMethod = builder.paymentMethod;
         this.notificationService = new NotificationService();
     }
 
@@ -21,15 +22,6 @@ public class Order {
         for (MenuItem item : items) {
             System.out.println("- " + item);
         }
-    }
-
-    public void addItem(MenuItem item) {
-        items.add(item);
-        System.out.println(item.getName() + " added to your order.");
-    }
-
-    public void setPaymentMethod(PaymentMethod paymentMethod) {
-        this.paymentMethod = paymentMethod;
     }
 
     public double calculateTotal() {
@@ -65,5 +57,25 @@ public class Order {
         }
 
         notificationService.sendNotification("Your order has been placed successfully! total paid: $" + total);
+    }
+
+    public static class OrderBuilder {
+        private List<MenuItem> items = new ArrayList<>();
+        private PaymentMethod paymentMethod;
+
+        public OrderBuilder addItem(MenuItem item) {
+            this.items.add(item);
+            System.out.println(item.getName() + " added to your order builder.");
+            return this;
+        }
+
+        public OrderBuilder withPaymentMethod(PaymentMethod paymentMethod) {
+            this.paymentMethod = paymentMethod;
+            return this;
+        }
+
+        public Order build() {
+            return new Order(this);
+        }
     }
 }

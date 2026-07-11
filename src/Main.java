@@ -1,6 +1,8 @@
 import model.MenuItem;
 import model.Order;
 import payment.CardPayment;
+import payment.CashPayment;
+import payment.ValuInstallmentPayment;
 
 public class Main {
     public static void main(String[] args) {
@@ -8,16 +10,22 @@ public class Main {
         MenuItem fries = new MenuItem("Fries", 3.49);
         MenuItem soda = new MenuItem("Soda", 1.99);
 
-        Order customerOrder = new Order();
+        System.out.println("--- Creating Order 1 (Card Payment) ---");
+        Order order1 = new Order.OrderBuilder()
+                .addItem(burger)
+                .addItem(fries)
+                .withPaymentMethod(new CardPayment())
+                .build();
 
-        customerOrder.addItem(burger);
-        customerOrder.addItem(fries);
-        customerOrder.addItem(soda);
+        order1.checkout();
 
-        customerOrder.displayOrderItems();
+        System.out.println("\n--- Creating Order 2 (valU Installments) ---");
+        Order order2 = new Order.OrderBuilder()
+                .addItem(burger)
+                .addItem(soda)
+                .withPaymentMethod(new ValuInstallmentPayment(6))
+                .build();
 
-        customerOrder.setPaymentMethod(new CardPayment());
-
-        customerOrder.checkout();
+        order2.checkout();
     }
 }
